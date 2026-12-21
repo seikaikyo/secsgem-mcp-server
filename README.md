@@ -2,7 +2,7 @@
 
 An MCP (Model Context Protocol) server that lets you control semiconductor equipment through natural language in Claude Code.
 
-Wraps the [go-factory-io](https://github.com/seikaikyo/go-factory-io) REST API with 10 tools covering equipment monitoring, parameter control, carrier management, and process job operations.
+Wraps the go-factory-io REST API with 10 tools covering equipment monitoring, parameter control, carrier management, and process job operations.
 
 ## What you can do
 
@@ -97,7 +97,7 @@ This server exposes operations from these SEMI standards (implemented by go-fact
 ## Requirements
 
 - Python 3.11+
-- [go-factory-io](https://github.com/seikaikyo/go-factory-io) running with REST API enabled
+- go-factory-io running with REST API enabled
 - Claude Code
 
 ## License
