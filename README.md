@@ -13,7 +13,6 @@ Talk to Claude Code like this:
 "Show me all active alarms"
 "Set the chamber temperature to 350 degrees" (EC update)
 "Start process job PJ-001 with recipe OXIDE-A on FOUP-001 slots 1-5"
-"What's the current OEE?"
 "Run the ONLINE command"
 "Check the security status"
 ```
@@ -49,8 +48,10 @@ pip install -e .
 
 ```bash
 # In the go-factory-io directory
-./secsgem simulate -api :8080
+./secsgem simulate -api 127.0.0.1:8080
 ```
+
+Without a token go-factory-io only serves loopback addresses, and the write endpoints stay closed. To use the control tools, start it with `--api-token` and `--api-write-token` and set `SECSGEM_API_TOKEN` below.
 
 ### 3. Add to Claude Code
 
@@ -83,6 +84,7 @@ The tools will appear when you ask equipment-related questions.
 | Environment Variable | Default | Description |
 |---------------------|---------|-------------|
 | `SECSGEM_API_URL` | `http://localhost:8080` | go-factory-io REST API base URL |
+| `SECSGEM_API_TOKEN` | (none) | go-factory-io bearer token. The read token covers the monitoring tools, the write token covers all tools |
 
 ## SEMI Standards Coverage
 
