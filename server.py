@@ -7,6 +7,7 @@ Lets engineers control semiconductor equipment using natural language.
 import os
 import httpx
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 BASE_URL = os.environ.get("SECSGEM_API_URL", "http://localhost:8080")
 
@@ -39,25 +40,30 @@ def _client() -> httpx.Client:
     return httpx.Client(base_url=BASE_URL, timeout=10.0, headers=_headers())
 
 
+def _result(r: httpx.Response) -> dict:
+    """回上游的 JSON。上游拒絕時把它寫的原因帶給模型，只有狀態碼看不出是編號不存在還是值超出範圍。"""
+    if r.is_success:
+        return r.json()
+    try:
+        reason = r.json()["error"]["message"]
+    except (ValueError, KeyError, TypeError):
+        reason = r.text[:200].strip() or r.reason_phrase
+    raise ToolError(f"{r.status_code}: {reason}")
+
+
 def _get(path: str) -> dict:
     with _client() as c:
-        r = c.get(path)
-        r.raise_for_status()
-        return r.json()
+        return _result(c.get(path))
 
 
 def _put(path: str, json: dict) -> dict:
     with _client() as c:
-        r = c.put(path, json=json)
-        r.raise_for_status()
-        return r.json()
+        return _result(c.put(path, json=json))
 
 
 def _post(path: str, json: dict) -> dict:
     with _client() as c:
-        r = c.post(path, json=json)
-        r.raise_for_status()
-        return r.json()
+        return _result(c.post(path, json=json))
 
 
 # --- Monitoring Tools ---
